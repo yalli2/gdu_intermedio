@@ -184,7 +184,7 @@
     else if (cm) ctx += ` / 최종 모의고사 ${cm}회 풀이 중 — 정답을 바로 알려 주지 말 것`;
     else ctx += " / 목차 페이지";
     history.push({ role: "user", content: q.slice(0, 1200) });
-    const res = await fetch(AI_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: history.slice(-10), context: ctx }) });
+    const res = await fetch(AI_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ site: location.pathname.split("/")[1] || "", cat: "es", lang: "es", name: document.title, persona: "너의 이름은 \"Profe Búho(부오 선생님)\". 다인에듀 스페인어 교재 사이트의 학습 도우미로, 이 교재의 단원·시험(DELE 등) 내용에 맞춰 답한다.", messages: history.slice(-10), context: ctx }) });
     if (!res.ok) throw new Error("HTTP " + res.status);
     const data = await res.json(); const reply = (data.reply || "").trim();
     if (!reply) throw new Error("empty");
